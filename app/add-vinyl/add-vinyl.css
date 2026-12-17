@@ -1,0 +1,291 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+:root {
+  --blue: #55a9e8;
+  --blue-dark: #26354d;
+  --pink: #f04387;
+  --cream: #fff9ed;
+  --black: #18243a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.add-vinyl-page {
+  min-height: 100vh;
+
+  background: var(--blue);
+
+  font-family: "Press Start 2P", monospace;
+  color: var(--black);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+
+  position: relative;
+  overflow: hidden;
+}
+
+
+
+/* ========================================
+   BACKGROUND VINYL RECORDS
+   ======================================== */
+
+.background-vinyl {
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+
+  background:
+    repeating-radial-gradient(
+      circle,
+      #18243a 0px,
+      #18243a 2px,
+      #26354d 3px,
+      #18243a 5px
+    );
+
+  border: 5px solid var(--blue-dark);
+
+  opacity: 0.25;
+
+  animation: background-vinyl-spin 10s linear infinite;
+
+  z-index: 0;
+}
+
+/* Vinyl centre label */
+
+.background-vinyl::after {
+  content: "";
+
+  position: absolute;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+
+  background: var(--pink);
+
+  border: 5px solid var(--blue-dark);
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+/* Centre hole */
+
+.background-vinyl::before {
+  content: "";
+
+  position: absolute;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: var(--cream);
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 2;
+}
+
+/* Left record */
+
+.background-vinyl-left {
+  left: -150px;
+  top: 10%;
+}
+
+/* Right record */
+
+.background-vinyl-right {
+  right: -150px;
+  bottom: 8%;
+
+  animation-direction: reverse;
+}
+
+/* Spinning animation */
+
+@keyframes background-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   MAIN FORM CARD
+   ======================================== */
+
+.add-vinyl-card {
+  width: 100%;
+  max-width: 560px;
+
+  background: var(--blue);
+
+  border: 5px solid var(--blue-dark);
+
+  box-shadow: 7px 7px 0 var(--pink);
+
+  padding: 42px 45px;
+
+  position: relative;
+
+  z-index: 1;
+}
+
+/* ========================================
+   TITLE
+   ======================================== */
+
+.add-vinyl-card h1 {
+  margin: 0 0 35px;
+
+  text-align: center;
+
+  font-size: 36px;
+  line-height: 1.3;
+
+  color: var(--pink);
+
+  text-shadow: 5px 5px 0 var(--blue-dark);
+}
+
+/* ========================================
+   FORM
+   ======================================== */
+
+.add-vinyl-card form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+.form-group label {
+  font-size: 11px;
+}
+
+/* ========================================
+   INPUTS
+   ======================================== */
+
+.form-group input {
+  width: 100%;
+
+  padding: 14px 15px;
+
+  border: 4px solid var(--blue-dark);
+
+  background: var(--cream);
+  color: var(--black);
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+
+  outline: none;
+
+  box-shadow: 5px 5px 0 var(--pink);
+}
+
+.form-group input:focus {
+  border-color: var(--pink);
+}
+
+.form-group input::placeholder {
+  color: #7c8490;
+}
+
+/* ========================================
+   ADD BUTTON
+   ======================================== */
+
+.add-vinyl-card button {
+  margin-top: 14px;
+
+  padding: 17px;
+
+  border: 4px solid var(--blue-dark);
+
+  background: var(--pink);
+  color: var(--black);
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+
+  cursor: pointer;
+
+  box-shadow: 6px 6px 0 var(--blue-dark);
+}
+
+.add-vinyl-card button:hover {
+  transform: translate(3px, 3px);
+
+  box-shadow: 3px 3px 0 var(--blue-dark);
+}
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 650px) {
+
+  .add-vinyl-page {
+    padding: 30px 15px;
+  }
+
+  .add-vinyl-card {
+    padding: 30px 25px;
+  }
+
+  .add-vinyl-card h1 {
+    font-size: 25px;
+  }
+
+  .background-vinyl {
+    width: 220px;
+    height: 220px;
+
+    opacity: 0.18;
+  }
+
+  .background-vinyl-left {
+    left: -150px;
+  }
+
+  .background-vinyl-right {
+    right: -150px;
+  }
+}

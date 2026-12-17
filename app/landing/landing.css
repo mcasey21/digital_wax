@@ -1,0 +1,923 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+:root {
+  --blue: #55a9e8;
+  --blue-dark: #26354d;
+  --pink: #f04387;
+  --pink-light: #f95799;
+  --cream: #fff9ed;
+  --white: #ffffff;
+  --black: #18243a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--blue);
+  font-family: Arial, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================
+   PAGE
+========================================= */
+
+.dashboard-page {
+  min-height: 100vh;
+  display: flex;
+  background: var(--blue);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 300px;
+  min-height: 100vh;
+  flex-shrink: 0;
+
+  background: var(--blue);
+
+  border-right: 7px solid var(--pink);
+
+  padding: 20px 18px;
+
+  color: var(--blue-dark);
+
+  transition:
+    width 0.25s ease,
+    padding 0.25s ease;
+}
+
+.sidebar-collapsed .sidebar {
+  width: 90px;
+  padding: 20px 10px;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.sidebar-brand {
+  text-align: center;
+  margin-bottom: 28px;
+
+  font-family: "Press Start 2P", monospace;
+  line-height: 1;
+
+  transition: opacity 0.2s;
+}
+
+.sidebar-digital {
+  color: var(--cream);
+  font-size: 23px;
+
+  text-shadow:
+    3px 3px var(--blue-dark);
+}
+
+.sidebar-wax {
+  color: var(--pink);
+  font-size: 32px;
+  margin-top: 8px;
+
+  text-shadow:
+    3px 3px var(--blue-dark);
+}
+
+.sidebar-collapsed .sidebar-brand {
+  opacity: 0;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* =========================================
+   NAV
+========================================= */
+
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  width: 100%;
+  min-height: 58px;
+
+  border: 4px solid transparent;
+
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 8px 12px;
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+
+  color: var(--blue-dark);
+
+  text-align: left;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: var(--pink);
+
+  border-color: var(--blue-dark);
+
+  box-shadow:
+    4px 4px var(--blue-dark);
+}
+
+.nav-icon {
+  width: 34px;
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--blue-dark);
+}
+
+.collection-icon {
+  font-size: 29px;
+  line-height: 1;
+}
+
+.add-icon {
+  font-size: 31px;
+  font-weight: bold;
+}
+
+.friends-icon {
+  font-size: 18px;
+  letter-spacing: -7px;
+}
+
+.groups-icon {
+  font-size: 16px;
+  letter-spacing: -6px;
+}
+
+.sidebar-collapsed .nav-item {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.sidebar-collapsed .nav-label {
+  display: none;
+}
+
+/* =========================================
+   SIDEBAR SECTIONS
+========================================= */
+
+.sidebar-section {
+  margin-top: 24px;
+
+  border-top: 3px solid var(--blue-dark);
+
+  padding-top: 13px;
+}
+
+.section-header {
+  width: 100%;
+
+  border: 0;
+
+  background: transparent;
+
+  display: flex;
+  justify-content: space-between;
+
+  padding: 4px 5px 12px;
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+
+  color: var(--blue-dark);
+}
+
+.sidebar-collapsed .sidebar-section {
+  display: none;
+}
+
+/* =========================================
+   FRIENDS
+========================================= */
+
+.friend-list,
+.group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.friend {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 6px 8px;
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+}
+
+.friend-avatar {
+  width: 34px;
+  height: 34px;
+
+  background: var(--pink);
+
+  border: 3px solid var(--blue-dark);
+
+  box-shadow:
+    3px 3px var(--blue-dark);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Press Start 2P", monospace;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+
+  margin-left: auto;
+
+  background: #83e33c;
+
+  border: 2px solid var(--blue-dark);
+}
+
+.empty-sidebar {
+  padding: 10px 6px;
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 7px;
+
+  line-height: 1.7;
+
+  color: var(--blue-dark);
+  opacity: 0.65;
+}
+
+/* =========================================
+   GROUPS
+========================================= */
+
+.group-item {
+  width: 100%;
+
+  border: 0;
+
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 10px;
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+
+  text-align: left;
+
+  color: var(--blue-dark);
+}
+
+.group-item:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.group-icon {
+  color: var(--pink);
+
+  font-size: 17px;
+}
+
+/* =========================================
+   MAIN AREA
+========================================= */
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+
+  background: var(--cream);
+}
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.top-bar {
+  height: 92px;
+
+  background: var(--blue);
+
+  border-bottom: 5px solid var(--blue-dark);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 28px;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.menu-button {
+  width: 46px;
+  height: 46px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--blue-dark);
+
+  font-size: 31px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-button:hover {
+  color: var(--pink);
+}
+
+/* =========================================
+   SPINNING VINYL
+========================================= */
+
+.record-logo {
+  display: flex;
+  align-items: center;
+}
+
+.mini-record {
+  width: 62px;
+  height: 62px;
+
+  border-radius: 50%;
+
+  background:
+    repeating-radial-gradient(
+      circle,
+      #18243a 0,
+      #18243a 3px,
+      #101827 4px,
+      #101827 6px
+    );
+
+  border: 4px solid var(--blue-dark);
+
+  position: relative;
+
+  animation:
+    spin-record 4s linear infinite;
+}
+
+.mini-record-label {
+  width: 23px;
+  height: 23px;
+
+  background: var(--pink);
+
+  border: 3px solid var(--blue-dark);
+
+  border-radius: 50%;
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.mini-record-hole {
+  width: 5px;
+  height: 5px;
+
+  background: var(--cream);
+
+  border-radius: 50%;
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin-record {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   TOP RIGHT
+========================================= */
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.settings-button {
+  border: 0;
+
+  background: transparent;
+
+  color: var(--blue-dark);
+
+  font-size: 31px;
+
+  padding: 6px;
+
+  line-height: 1;
+}
+
+.settings-button:hover {
+  color: var(--pink);
+  transform: rotate(15deg);
+}
+
+.profile-button {
+  border: 0;
+
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: var(--blue-dark);
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+}
+
+.profile-avatar {
+  width: 45px;
+  height: 45px;
+
+  border-radius: 50%;
+
+  background: var(--pink);
+
+  border: 3px solid var(--blue-dark);
+
+  box-shadow:
+    3px 3px var(--blue-dark);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Press Start 2P", monospace;
+}
+
+.profile-arrow {
+  font-size: 16px;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.content {
+  padding: 30px 40px 50px;
+}
+
+.content-heading h1 {
+  margin: 0 0 25px;
+
+  font-family: "Press Start 2P", monospace;
+
+  font-size: clamp(35px, 4vw, 58px);
+
+  color: var(--pink);
+
+  text-shadow:
+    4px 4px var(--blue-dark),
+    7px 7px var(--blue);
+}
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.collection-controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(250px, 1fr)
+    220px
+    240px
+    235px;
+
+  gap: 18px;
+
+  align-items: center;
+
+  margin-bottom: 32px;
+}
+
+.search-box,
+.collection-controls select {
+  height: 58px;
+
+  border: 4px solid var(--blue-dark);
+
+  background: var(--white);
+
+  box-shadow:
+    4px 4px var(--pink);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+
+  padding: 0 15px;
+}
+
+.search-icon {
+  font-size: 32px;
+
+  color: var(--blue-dark);
+
+  margin-right: 10px;
+}
+
+.search-box input {
+  border: 0;
+  outline: 0;
+
+  width: 100%;
+
+  font-size: 15px;
+
+  color: var(--blue-dark);
+}
+
+.search-box input::placeholder {
+  color: #708098;
+}
+
+.collection-controls select {
+  padding: 0 12px;
+
+  color: var(--blue-dark);
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+}
+
+.add-vinyl-button,
+.empty-add-button {
+  height: 58px;
+
+  border: 4px solid var(--blue-dark);
+
+  background: var(--pink);
+
+  box-shadow:
+    5px 5px var(--blue-dark);
+
+  color: var(--blue-dark);
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+}
+
+.add-vinyl-button span {
+  font-size: 25px;
+
+  vertical-align: middle;
+
+  margin-right: 8px;
+}
+
+.add-vinyl-button:hover,
+.empty-add-button:hover {
+  transform: translate(2px, 2px);
+
+  box-shadow:
+    3px 3px var(--blue-dark);
+}
+
+/* =========================================
+   EMPTY COLLECTION
+========================================= */
+
+.empty-collection {
+  min-height: 430px;
+
+  border: 4px dashed var(--blue-dark);
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 40px;
+}
+
+.empty-record {
+  width: 120px;
+  height: 120px;
+
+  border-radius: 50%;
+
+  background:
+    repeating-radial-gradient(
+      circle,
+      #18243a 0,
+      #18243a 4px,
+      #101827 5px,
+      #101827 8px
+    );
+
+  border: 5px solid var(--blue-dark);
+
+  position: relative;
+
+  animation:
+    spin-record 5s linear infinite;
+
+  margin-bottom: 25px;
+}
+
+.empty-record-label {
+  width: 42px;
+  height: 42px;
+
+  background: var(--pink);
+
+  border: 4px solid var(--blue-dark);
+
+  border-radius: 50%;
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.empty-record-hole {
+  width: 7px;
+  height: 7px;
+
+  background: var(--cream);
+
+  border-radius: 50%;
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.empty-collection h2 {
+  margin: 0;
+
+  font-family: "Press Start 2P", monospace;
+
+  font-size: 17px;
+
+  color: var(--blue-dark);
+}
+
+.empty-collection p {
+  margin: 16px 0 25px;
+
+  color: #52647d;
+
+  font-size: 15px;
+}
+
+/* =========================================
+   VINYL GRID
+========================================= */
+
+.vinyl-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(180px, 1fr));
+
+  gap: 25px;
+}
+
+.vinyl-card {
+  background: var(--cream);
+
+  border: 4px solid var(--blue-dark);
+
+  box-shadow:
+    6px 6px var(--pink);
+
+  padding: 8px;
+
+  position: relative;
+}
+
+.vinyl-card:hover {
+  transform: translateY(-3px);
+}
+
+.card-menu {
+  position: absolute;
+
+  right: 8px;
+  top: 8px;
+
+  z-index: 2;
+
+  border: 0;
+
+  background: var(--cream);
+
+  color: var(--blue-dark);
+
+  font-size: 25px;
+}
+
+.album-cover {
+  aspect-ratio: 1;
+
+  border: 3px solid var(--blue-dark);
+
+  background: var(--blue);
+
+  overflow: hidden;
+}
+
+.album-cover img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.cover-placeholder {
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Press Start 2P", monospace;
+
+  font-size: 9px;
+
+  color: var(--blue-dark);
+}
+
+.vinyl-info {
+  padding: 12px 5px 5px;
+}
+
+.vinyl-info h2 {
+  margin: 0;
+
+  color: var(--blue-dark);
+
+  font-family: "Press Start 2P", monospace;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+.artist {
+  margin: 7px 0;
+
+  color: #49617e;
+
+  font-size: 14px;
+}
+
+.metadata {
+  margin: 0;
+
+  color: var(--blue-dark);
+
+  font-size: 12px;
+}
+
+.metadata span {
+  margin: 0 8px;
+
+  color: var(--pink);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+  .collection-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vinyl-grid {
+    grid-template-columns:
+      repeat(3, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .sidebar {
+    width: 90px;
+    padding: 20px 10px;
+  }
+
+  .sidebar-brand,
+  .nav-label,
+  .sidebar-section {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 8px 0;
+  }
+
+  .content {
+    padding: 25px;
+  }
+
+  .vinyl-grid {
+    grid-template-columns:
+      repeat(2, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .collection-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .vinyl-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top-bar {
+    padding: 0 15px;
+  }
+
+  .profile-button span:not(.profile-arrow) {
+    display: none;
+  }
+}

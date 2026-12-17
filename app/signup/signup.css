@@ -1,0 +1,778 @@
+@import url(
+  "https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+);
+
+/* --------------------------------
+   Base
+-------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+}
+
+.signup-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  position: relative;
+  overflow-x: hidden;
+
+  display: flex;
+  justify-content: center;
+
+  background: #55a9e8;
+
+  color: #18243a;
+
+  font-family:
+    "Press Start 2P",
+    monospace;
+}
+
+
+/* --------------------------------
+   Main content
+-------------------------------- */
+
+.signup-content {
+  width: 100%;
+  max-width: 520px;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 42px 24px 35px;
+
+  position: relative;
+  z-index: 2;
+}
+
+
+/* --------------------------------
+   Logo
+-------------------------------- */
+
+.brand {
+  text-align: center;
+
+  margin-bottom: 24px;
+
+  line-height: 1;
+}
+
+.brand-digital,
+.brand-wax {
+  margin: 0;
+
+  font-family:
+    "Press Start 2P",
+    monospace;
+
+  font-weight: 400;
+
+  text-rendering: geometricPrecision;
+}
+
+.brand-digital {
+  color: #fff9ed;
+
+  font-size: clamp(
+    34px,
+    8vw,
+    54px
+  );
+
+  letter-spacing: 2px;
+
+  text-shadow:
+    3px 3px 0 #26354d;
+}
+
+.brand-wax {
+  margin-top: 13px;
+
+  color: #f65a9c;
+
+  font-size: clamp(
+    48px,
+    12vw,
+    76px
+  );
+
+  letter-spacing: 7px;
+
+  text-shadow:
+    4px 4px 0 #26354d;
+}
+
+
+/* --------------------------------
+   Vinyl area
+-------------------------------- */
+
+.record-area {
+  width: 290px;
+  height: 290px;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 24px;
+}
+
+
+/* --------------------------------
+   Vinyl record
+-------------------------------- */
+
+.record {
+  width: 245px;
+  height: 245px;
+
+  position: relative;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #434b59 0%,
+      #202733 18%,
+      #151b27 45%,
+      #101620 100%
+    );
+
+  border: 5px solid #202a3c;
+
+  box-shadow:
+    7px 7px 0 rgba(38, 53, 77, 0.55);
+
+  animation:
+    vinyl-spin 5s linear infinite;
+}
+
+
+/* Vinyl shine */
+
+.record-highlight {
+  position: absolute;
+
+  width: 75%;
+  height: 28%;
+
+  top: 12%;
+  left: 10%;
+
+  border-radius: 50%;
+
+  transform: rotate(-25deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.15),
+      transparent
+    );
+
+  filter: blur(3px);
+
+  pointer-events: none;
+}
+
+
+/* Grooves */
+
+.record-groove {
+  position: absolute;
+
+  border-radius: 50%;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.09);
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.groove-1 {
+  width: 210px;
+  height: 210px;
+}
+
+.groove-2 {
+  width: 175px;
+  height: 175px;
+}
+
+.groove-3 {
+  width: 140px;
+  height: 140px;
+}
+
+.groove-4 {
+  width: 110px;
+  height: 110px;
+}
+
+
+/* Label */
+
+.record-label {
+  position: absolute;
+
+  width: 86px;
+  height: 86px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: #f65a9c;
+
+  border: 4px solid #202a3c;
+
+  box-shadow:
+    inset 0 0 0 3px
+    rgba(255, 255, 255, 0.15);
+}
+
+.record-hole {
+  position: absolute;
+
+  width: 12px;
+  height: 12px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: #18243a;
+
+  border: 2px solid #fff1f7;
+}
+
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* --------------------------------
+   Vinyl motion lines
+-------------------------------- */
+
+.record-motion {
+  position: absolute;
+
+  top: 50%;
+
+  width: 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  transform: translateY(-50%);
+}
+
+.motion-left {
+  left: 0;
+}
+
+.motion-right {
+  right: 0;
+}
+
+.record-motion span {
+  display: block;
+
+  height: 3px;
+
+  background: #fff9ed;
+
+  border-radius: 2px;
+}
+
+.record-motion span:nth-child(1) {
+  width: 18px;
+}
+
+.record-motion span:nth-child(2) {
+  width: 28px;
+}
+
+.record-motion span:nth-child(3) {
+  width: 14px;
+}
+
+
+/* --------------------------------
+   Signup card
+-------------------------------- */
+
+.signup-card {
+  width: 100%;
+
+  padding: 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+
+  background: #fff8ea;
+
+  border: 4px solid #26354d;
+
+  border-radius: 3px;
+
+  box-shadow:
+    7px 7px 0 #f04387;
+}
+
+
+/* --------------------------------
+   Fields
+-------------------------------- */
+
+.form-field {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.form-field label {
+  font-size: 12px;
+
+  color: #26354d;
+
+  letter-spacing: 1px;
+}
+
+
+/* --------------------------------
+   Inputs
+-------------------------------- */
+
+.input-container {
+  width: 100%;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+
+  background: #fffdf8;
+
+  border: 3px solid #26354d;
+  border-radius: 2px;
+
+  overflow: hidden;
+}
+
+.input-symbol {
+  width: 42px;
+  min-width: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #f04387;
+
+  font-size: 14px;
+}
+
+.input-container input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+
+  height: 100%;
+
+  padding: 0 8px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #26354d;
+
+  font-family:
+    "Press Start 2P",
+    monospace;
+
+  font-size: 11px;
+}
+
+.input-container input::placeholder {
+  color: #8993a3;
+}
+
+
+/* --------------------------------
+   Password toggle
+-------------------------------- */
+
+.show-password {
+  width: 42px;
+  min-width: 42px;
+  height: 100%;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #f04387;
+
+  font-family:
+    "Press Start 2P",
+    monospace;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* --------------------------------
+   Create account button
+-------------------------------- */
+
+.signup-button {
+  width: 100%;
+  height: 64px;
+
+  margin-top: 3px;
+
+  border: 4px solid #26354d;
+
+  border-radius: 2px;
+
+  background: #f04387;
+
+  color: #fff9ed;
+
+  font-family:
+    "Press Start 2P",
+    monospace;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  box-shadow:
+    5px 5px 0 #b82d63;
+
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+.signup-button:hover {
+  background: #f95799;
+}
+
+.signup-button:active {
+  transform:
+    translate(4px, 4px);
+
+  box-shadow:
+    1px 1px 0 #b82d63;
+}
+
+
+/* --------------------------------
+   Login link
+-------------------------------- */
+
+.login-link {
+  margin-top: 22px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 12px;
+
+  color: #26354d;
+
+  font-size: 9px;
+
+  text-align: center;
+}
+
+.login-link a {
+  color: #f04387;
+
+  font-family:
+    "Press Start 2P",
+    monospace;
+
+  font-size: 10px;
+
+  text-decoration: underline;
+
+  cursor: pointer;
+}
+
+.login-link a:hover {
+  color: #f95799;
+}
+
+
+/* --------------------------------
+   Background decorations
+-------------------------------- */
+
+.pixel-star {
+  position: absolute;
+
+  color: #fff9ed;
+
+  font-family: monospace;
+
+  font-size: 28px;
+
+  font-weight: bold;
+
+  opacity: 0.8;
+}
+
+.star-one {
+  top: 22%;
+  left: 8%;
+}
+
+.star-two {
+  top: 31%;
+  right: 8%;
+}
+
+.pixel-decoration {
+  position: absolute;
+
+  width: 90px;
+  height: 90px;
+
+  opacity: 0.08;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #fff 0px,
+      #fff 8px,
+      transparent 8px,
+      transparent 16px
+    );
+}
+
+.decoration-one {
+  left: -35px;
+  bottom: 15%;
+}
+
+.decoration-two {
+  right: -35px;
+  top: 12%;
+}
+
+
+/* --------------------------------
+   Tablet
+-------------------------------- */
+
+@media (max-width: 600px) {
+
+  .signup-content {
+    padding:
+      28px
+      18px
+      28px;
+  }
+
+  .brand {
+    margin-bottom: 16px;
+  }
+
+  .brand-digital {
+    font-size: 31px;
+    letter-spacing: 1px;
+  }
+
+  .brand-wax {
+    margin-top: 11px;
+
+    font-size: 48px;
+
+    letter-spacing: 5px;
+  }
+
+  .record-area {
+    width: 240px;
+    height: 240px;
+
+    margin-bottom: 18px;
+  }
+
+  .record {
+    width: 205px;
+    height: 205px;
+  }
+
+  .groove-1 {
+    width: 176px;
+    height: 176px;
+  }
+
+  .groove-2 {
+    width: 146px;
+    height: 146px;
+  }
+
+  .groove-3 {
+    width: 116px;
+    height: 116px;
+  }
+
+  .groove-4 {
+    width: 90px;
+    height: 90px;
+  }
+
+  .record-label {
+    width: 72px;
+    height: 72px;
+  }
+
+  .signup-card {
+    padding: 21px;
+
+    gap: 16px;
+
+    box-shadow:
+      5px 5px 0 #f04387;
+  }
+
+  .input-container {
+    height: 55px;
+  }
+
+  .form-field label {
+    font-size: 10px;
+  }
+
+  .input-container input {
+    font-size: 9px;
+  }
+
+  .signup-button {
+    height: 59px;
+
+    font-size: 10px;
+  }
+}
+
+
+/* --------------------------------
+   Small phones
+-------------------------------- */
+
+@media (max-width: 380px) {
+
+  .signup-content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .brand-digital {
+    font-size: 27px;
+  }
+
+  .brand-wax {
+    font-size: 43px;
+  }
+
+  .record-area {
+    width: 215px;
+    height: 215px;
+  }
+
+  .record {
+    width: 180px;
+    height: 180px;
+  }
+
+  .record-label {
+    width: 65px;
+    height: 65px;
+  }
+
+  .signup-card {
+    padding: 18px;
+  }
+
+  .input-symbol {
+    width: 34px;
+  }
+
+  .show-password {
+    width: 34px;
+  }
+
+  .input-container input {
+    font-size: 8px;
+  }
+
+  .login-link {
+    font-size: 8px;
+  }
+}
